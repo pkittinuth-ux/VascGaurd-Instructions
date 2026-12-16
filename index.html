@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>VascGuard build checklist</title>
+<meta name="claude:search" content="A step-by-step build guide for the 3D-printed VascGuard AI robot. Each step has a short looping 3D clip and a checklist to tick, and the ticks are saved for next time. Covers printing, testing the electronics, assembly and the first test run. Also an assembly manual, instruction booklet or progress tracker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1730);--ink:light-dark(#0b2250,#eaf1ff);--soft:light-dark(#4a5f88,#a9bddf);--line:light-dark(#d3e0f3,#24395f);--field:light-dark(#eaf3ff,#11244a);--blue:light-dark(#1260cf,#7db5ff);--deep:#0b2a6b;--red:#d81f34;--warn:light-dark(#fff0f1,#3a1522);--warnink:light-dark(#8f1020,#ffc2c9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Prompt,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1180px;margin-inline:auto}
+.pad{padding-inline:max(5vw,16px)}.in.pad{max-width:calc(1180px + 2*max(5vw,16px))}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 20px;border:0;border-radius:24px;cursor:pointer}
+:focus-visible{outline:3px solid #ffc928;outline-offset:2px}
+video,img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;background:#b9d9fb}
+h1,h2,h3,p,ul{margin:0}
+
+#top{background:var(--deep);color:#fff}
+#top .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:stretch}
+#intro{display:grid;align-content:center;gap:18px;padding-block:36px;padding-right:36px}
+h1{font-size:clamp(32px,4.2vw,50px);line-height:1.1;font-weight:700;text-wrap:balance}
+#intro p{color:#cfe0ff;max-width:46ch}
+#next{justify-self:start;background:var(--red);color:#fff;text-align:left;border-radius:26px}
+#hero{align-self:stretch}#hero video{height:100%;min-height:300px;aspect-ratio:auto}
+
+#bar{position:sticky;top:0;z-index:5;background:#1260cf;color:#fff}
+#bar .in{display:flex;align-items:center;gap:8px 18px;padding-block:10px;flex-wrap:wrap}
+#count{font-weight:600;font-size:18px;font-variant-numeric:tabular-nums}
+#track{flex:1 1 160px;height:12px;border-radius:6px;background:#0b2a6b;overflow:hidden}
+#fill{height:100%;width:0;background:#fff;border-radius:6px;transition:width .3s}
+#save{font-size:14px}
+
+.phase{background:var(--field);margin-top:56px}
+.phase .in{padding-block:22px;display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline}
+.phase:first-child{margin-top:0}
+h2{font-size:clamp(23px,2.6vw,30px);line-height:1.25;font-weight:700}
+.phase span{color:var(--soft)}
+.step{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:14px 36px;padding-block:34px;border-bottom:1px solid var(--line)}
+.step header{grid-column:1/-1;display:flex;align-items:center;gap:14px}
+.num{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--field);color:var(--blue);font-weight:700;font-size:18px}
+.step.done .num{background:#1260cf;color:#fff}
+.step h3{font-size:21px;line-height:1.3;font-weight:600}
+.step header div{flex:1}.step header small{color:var(--soft);font-size:15px;font-weight:400}
+.fold{background:none;color:var(--blue);padding-inline:12px}
+.step.shut>:not(header){display:none}.step.shut{padding-block:14px}
+.step.plain>ul,.step.plain>.side{grid-column:1/-1}
+.side{align-self:start;display:grid;gap:12px}.side video{border-radius:14px}
+.warn{background:var(--warn);color:var(--warnink);padding:12px 16px;border-radius:12px;font-weight:500}
+.tip{color:var(--soft);font-size:15px}
+.step ul{list-style:none;padding:0}
+.step.plain ul{columns:2 380px;column-gap:36px}
+li{break-inside:avoid}
+li label{display:flex;gap:14px;padding:10px 0;min-height:46px;cursor:pointer}
+li input{flex:none;width:26px;height:26px;margin:0;accent-color:#1260cf;cursor:pointer}
+li small{display:block;color:var(--soft);font-size:14.5px;line-height:1.5}
+li.on b{color:var(--soft);text-decoration:line-through;text-decoration-thickness:1px}
+li b{font-weight:500}
+code{font:500 .92em ui-monospace,Consolas,monospace;background:var(--field);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line);font-weight:400}th{color:var(--soft)}
+a{color:var(--blue)}
+footer{padding-block:34px 60px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
+footer p{flex:1 1 320px;color:var(--soft);font-size:15px}
+#reset{background:var(--field);color:var(--ink)}
+#toast{position:fixed;inset:auto 16px 18px;margin-inline:auto;max-width:430px;background:#0b2a6b;color:#fff;border-radius:16px;padding:10px 12px 10px 20px;display:flex;align-items:center;gap:12px;justify-content:space-between;box-shadow:0 6px 24px #0005;z-index:9}
+#toast[hidden]{display:none}#toast button{background:#fff;color:#0b2a6b}
+@media(max-width:820px){#top .in{grid-template-columns:minmax(0,1fr)}#top .in{padding-inline:0}#intro{padding:28px max(5vw,16px) 24px}#hero video{aspect-ratio:8/5;min-height:0;height:auto}.step{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){#track{order:3;flex-basis:100%}#save{margin-left:auto}.step header{gap:10px}}
+@media(prefers-reduced-motion:reduce){#fill{transition:none}}
+</style>
+</head>
+<body>
+<div id="top"><div class="in pad">
+  <div id="intro">
+    <h1>Build your VascGuard robot</h1>
+    <p>Work from top to bottom and tick each line as you finish it. Your ticks are saved, so you can stop and come back any time.</p>
+    <button id="next" type="button">Start building</button>
+  </div>
+  <div id="hero"><video id="heroV" muted loop playsinline aria-label="Clip of your next step"></video></div>
+</div></div>
+<div id="bar"><div class="in pad"><span id="count"></span><div id="track" role="progressbar" aria-label="Build progress" aria-valuemin="0" aria-valuemax="100"><div id="fill"></div></div><span id="save" role="status">Loading your ticks</span></div></div>
+<main id="list"></main>
+<div class="pad"><footer class="in">
+  <p>The clips are a simplified version of the Onshape model. Nothing here has been checked on a real print yet, so trust the test piece in step 1 over the clips.</p>
+  <button id="reset" type="button">Clear all ticks</button>
+</footer></div>
+<div id="toast" role="status" hidden><span></span><button type="button">Undo</button></div>
+<script>
+{
+// Tick ids are what gets saved: keep an id when its wording changes.
+const PHASES = [
+['Get ready', 'เตรียมของ', [
+  { id: 'test', en: 'Print the connector test piece', th: 'ปริ้นชิ้นทดสอบข้อต่อ', tip: 'Do this first. It is one small plate and it shows if the clips fit your printer before you print the big parts.', t: [
+    ['a', 'Open the <a href="https://cad.onshape.com/documents/bcd47aa800d157716cb25d18/w/2942e131f09690e02d1f4119/e/82dc8421fdf52ce963cb3b6e" target="_blank" rel="noopener">Connector test tab in Onshape</a> and export it', 'It holds 17 pieces that fit on one plate.'],
+    ['b', 'Print it with the same plastic and settings you will use for the robot'],
+    ['c', 'Clip the matching pieces together: 1a+1b, 2a+2b, 3a+3b+3c, 4a+4b, 4c+4d, 5a+5b', 'They should click and hold, and still come apart by hand.'],
+    ['d', 'Try the real parts: servo in 5a, servo horn in 5c, sensor in 6b, boards in 7'],
+    ['e', 'Everything fits well', 'If not, change <b>Connector gap</b> in Onshape and print the test again. It is 0.3 mm now: go up by 0.05 mm if it is too tight, down if it is too loose.'] ] },
+  { id: 'print', en: 'Print all 29 parts', th: 'ปริ้นชิ้นส่วนทั้งหมด 29 ชิ้น', t: [
+    ['blue', 'Blue, 11 parts', 'Base, storage door, head upper, 2 arms, 2 arm lids, 2 body neck keys, 2 head neck keys. Print one spare of each key type.'],
+    ['white', 'White, 8 parts', 'Body, back cover, logo badge, neck, head lower, charging port cover, 2 finger trays.'],
+    ['black', 'Black, 6 parts', 'Base plate, 2 shoulder rings, screen bezel, 2 tablet locks.'],
+    ['clear', 'Clear or light blue, 4 parts', 'LED light bar, board tray, 2 sensor sleds.'],
+    ['lr', 'Mark the left and right parts', 'When you face the screen, L parts go on your left and R parts on your right.'],
+    ['clean', 'Remove all support from holes, slots and clips'] ] },
+  { id: 'buy', en: 'Collect the electronics and tools', th: 'เตรียมอุปกรณ์และเครื่องมือ', warn: 'Use a 6&nbsp;V supply for the servos, not 12&nbsp;V. The DSS-M15S is rated for 4.8 to 7.2&nbsp;V. Sellers give different limits for the TD-8120MG, from 6 to 8.4&nbsp;V, so 6&nbsp;V is safe for both.', t: [
+    ['xiao', '2 XIAO ESP32-C6 boards'], ['esp', '1 regular ESP32 board', 'It must fit a 55 × 28.5 mm space.'],
+    ['max', '2 DFRobot MAX30102 sensors (SEN0344)'],
+    ['servo', '2 servos of the same model, each with its 40 mm single-arm horn and screws', 'The code has one range setting for both arms, so do not mix a TD-8120MG with a DSS-M15.'],
+    ['psu', '6 V DC supply, 5 A or more'], ['usb', 'USB cables and 5 V power for the 3 boards, plus the tablet\'s charger'],
+    ['tab', 'Samsung Galaxy Tab A11'],
+    ['screw', '8 M3 × 8 mm screws for the servos', 'The holes are 2.6 mm, so the screws cut their own thread.'],
+    ['tool', 'Short screwdriver, wire and tape'], ['led', 'LED strip for the light bar (optional)'] ] },
+]],
+['Test the electronics on your desk', 'ทดสอบอุปกรณ์บนโต๊ะก่อน', [
+  { id: 'sens', en: 'Set up the two sensor boards', th: 'ตั้งค่าบอร์ดเซ็นเซอร์ 2 ตัว', table: [['Sensor pin', 'XIAO pin'], ['SDA', 'D4'], ['SCL', 'D5'], ['VCC', '3V3'], ['GND', 'GND']], t: [
+    ['lib', 'In Arduino IDE, install the <b>esp32</b> boards and 3 libraries', 'DFRobot_BloodOxygen_S, DFRobot_RTU and PubSubClient.'],
+    ['sec', 'Check that <code>secrets.h</code> in each board folder has your Wi-Fi name and password'],
+    ['l', 'Upload <code>xiao_l-recive-c6</code> to one XIAO and label it LEFT'],
+    ['r', 'Upload <code>xiao_r-recive-c6</code> to the other and label it RIGHT'],
+    ['w', 'Unplug USB, then wire one sensor to each board', 'Follow the table. Both boards are wired the same way.'],
+    ['ok', 'Plug in and open Serial Monitor at 115200', 'Both should say: MQTT connected. Waiting for Start on the website.'],
+    ['f', 'Rest a finger on each sensor and check that a heart rate appears', 'The first reading takes about 10 seconds.'] ],
+    tip: 'The code can also read a force sensor on D0. This robot model has no place for one, so leave it out.' },
+  { id: 'serv', en: 'Set up and test the servos', th: 'ตั้งค่าและทดสอบเซอร์โว', warn: 'Never power the servos from the ESP32. Keep fingers away from the horns while they move.', table: [['Wire', 'Goes to'], ['Left servo signal', 'GPIO16'], ['Right servo signal', 'GPIO17'], ['Servo power', '6 V supply +'], ['Servo ground', 'Supply − and ESP32 GND']], t: [
+    ['t', 'Upload <code>servo_esp32_test</code> with the servo signals on GPIO13 and GPIO14', 'Servo power comes from the 6 V supply. Join the supply\'s ground to an ESP32 GND.'],
+    ['r', 'Type <code>us 500</code>, then <code>us 2500</code>, and note how far each horn turns', 'It should be about 180° or 270°. If it buzzes at the end, stop and use a narrower range. If it spins without stopping, it is the continuous type and cannot hold an arm.'],
+    ['s', 'Set <code>RANGE_DEG</code> in <code>esp32-servo-code.ino</code> to that number', 'It is 360 now. With the wrong number the arms will not reach 90°.'],
+    ['u', 'Upload <code>esp32-servo-code</code> and move the signals to GPIO16 and GPIO17', 'Follow the table.'],
+    ['g', 'Open the website\'s instructions page and check that both horns turn 90°', 'Serial Monitor should show Command, Moving and Arrived.'],
+    ['d', 'Check the direction: from hanging down, both should swing to the robot\'s front', 'Hold each servo with its shaft pointing out to its own side. If one swings back, set <code>LEFT_REVERSED</code> or <code>RIGHT_REVERSED</code> to true.'],
+    ['x', 'Take the horns off and unplug everything'] ] },
+]],
+['Build the base', 'ประกอบฐาน', [
+  { id: 'light', clip: 'light', en: 'Light bar', th: 'แถบไฟ', t: [
+    ['a', 'Put the LED strip in the hollow of the light bar', 'It is optional. If you skip it, just tick this.'], ['b', 'Push the bar into the front slot from outside until it clicks'], ['c', 'Leave any LED wires hanging inside the base'] ] },
+  { id: 'plate', clip: 'plate', en: 'Power cables and bottom plate', th: 'สายไฟและแผ่นฐาน', t: [
+    ['a', 'Put the 6 V power cable through the round hole at the back'], ['b', 'Put the USB cables through the flat slot on the other side'], ['c', 'Lead all cables up through the hole in the top of the base'],
+    ['d', 'Line up the 8 pegs and press the plate on until every corner clicks'], ['e', 'Stand it on a table and check that it does not rock'] ] },
+  { id: 'door', clip: 'door', en: 'Storage and rear door', th: 'ช่องเก็บของและฝาหลัง', t: [
+    ['a', 'Put what you want to store inside, such as the power supply', 'Keep it clear of the cables.'], ['b', 'Hook the bottom edge of the door in first'], ['c', 'Push the top until both clips click'], ['d', 'Open it once by pulling at the scoop, then close it'] ] },
+]],
+['Build the body', 'ประกอบลำตัว', [
+  { id: 'servo', clip: 'servo', en: 'Fit both servos', th: 'ใส่เซอร์โวสองข้าง', t: [
+    ['a', 'Take the left servo in through the back, with its shaft at the top and pointing out'], ['b', 'Push it through the side opening until its ears sit flat against the wall'],
+    ['c', 'Fix it with 4 M3 screws from inside', 'Do not overtighten: the screws bite into plastic. The tips must not stick out on the outside.'], ['d', 'Do the same on the right side'], ['e', 'Leave the horns off for now'] ] },
+  { id: 'boards', clip: 'boards', en: 'Board tray', th: 'ถาดบอร์ด', t: [
+    ['a', 'Press the LEFT and RIGHT XIAO boards into the two small frames', 'Their USB ports face the back.'], ['b', 'Press the regular ESP32 into the large frame'], ['c', 'Slide the tray in from the back, above the floor'], ['d', 'Press down until all 4 legs click'] ] },
+  { id: 'wires', clip: 'wires', en: 'Connect the servo wires', th: 'ต่อสายเซอร์โว', warn: 'Keep all power unplugged while you connect wires.', t: [
+    ['l', 'Left servo signal to GPIO16'], ['r', 'Right servo signal to GPIO17'], ['p', 'Both servo power wires to the 6 V supply +'], ['g', 'Both servo grounds to supply − and to an ESP32 GND', 'Without this shared ground the arms will not obey.'], ['t', 'Keep the wires away from the servo shafts and tape them down'] ],
+    tip: 'Leave the back cover off until everything works. It goes on near the end.' },
+  { id: 'badge', clip: 'badge', en: 'Shoulder rings and logo', th: 'วงแหวนไหล่และป้ายโลโก้', t: [
+    ['a', 'Press the black rings onto the left and right shoulders until they click', 'The round cable hole in each ring must line up with the hole in the body.'], ['b', 'Press the logo badge into the front'] ] },
+  { id: 'body', clip: 'body', en: 'Join the body to the base', th: 'ต่อลำตัวกับฐาน', t: [
+    ['a', 'Pull the power, USB and tablet cables up through the body'], ['b', 'Check that the logo and the light bar both face the front'], ['c', 'Press straight down until all 4 sides click', 'Make sure no cable is pinched.'], ['d', 'Lift gently to check that it holds'] ] },
+]],
+['Build the head', 'ประกอบหัว', [
+  { id: 'neck', clip: 'neck', en: 'Neck and two long keys', th: 'คอและสลักยาว 2 ตัว', t: [
+    ['a', 'Lead the tablet\'s USB-C cable up through the hole in the neck'], ['b', 'Push the neck down into the body'], ['c', 'Push the 2 body keys in from the back until they click', 'These are the longer pair. The small bump faces down.'] ] },
+  { id: 'headlow', clip: 'headlow', en: 'Lower head and two short keys', th: 'หัวส่วนล่างและสลักสั้น 2 ตัว', t: [
+    ['a', 'Lead the USB-C cable into the head'], ['b', 'Set the lower head on the neck with the screen side at the front'], ['c', 'Push the 2 head keys in from the back until they click'], ['d', 'Shake the head gently: it should not move'] ] },
+  { id: 'tablet', clip: 'tablet', en: 'Tablet', th: 'แท็บเล็ต', t: [
+    ['a', 'Put both tablet locks on the posts and turn them away from the screen'], ['b', 'Slide the black bezel into the front slot'], ['c', 'Turn the tablet on now', 'You have to open the lid to reach its buttons later.'], ['d', 'Slide the tablet down behind the bezel, screen facing out'], ['e', 'Plug in the charging cable and check that it charges'], ['f', 'Turn both locks until they sit over the tablet\'s top edge', 'They should press lightly on it.'] ] },
+  { id: 'lid', clip: 'lid', en: 'Head lid', th: 'ฝาหัว', t: [
+    ['a', 'Lower the blue lid straight down until both sides click'], ['b', 'Squeeze the two white side tabs and lift, to check that it opens'], ['c', 'Close it again and press the small cover into the charging hole'] ] },
+]],
+['Add the arms', 'ใส่แขน', [
+  { id: 'arm', clip: 'arm', en: 'Fit both arms to the servos', th: 'ต่อแขนกับเซอร์โว', warn: 'The arm must point straight down when you fit it. If it is fitted at another angle, it will stop at the wrong height.', t: [
+    ['a', 'Power the servo board and the 6 V supply, wait 5 seconds, then unplug both', 'This turns both servos to their resting angle. Do not turn the shafts after this.'],
+    ['b', 'Press a horn into the pocket in each arm and fix it with its 2 small screws'], ['l', 'Push the left arm onto its shaft, hanging straight down', 'Turn it to the nearest tooth.'], ['ls', 'Tighten the centre screw through the hole inside the arm'], ['r', 'Fit the right arm the same way'], ['rs', 'Tighten its centre screw'] ],
+    tip: 'The clip shows the arms slightly raised so you can see inside.' },
+  { id: 'sensor', clip: 'sensor', en: 'Finger sensors', th: 'เซ็นเซอร์ปลายนิ้ว', t: [
+    ['a', 'Clip each sensor into its sled, with the sensor facing the finger hole'], ['b', 'Slide each sled into its finger tray from the open side'], ['c', 'Lead each cable through the arm, the shoulder hole and into the body'], ['d', 'Press the finger trays into the ends of the arms'],
+    ['l', 'Wire the left sensor to the LEFT board: SDA D4, SCL D5, VCC 3V3, GND GND'], ['r', 'Wire the right sensor to the RIGHT board the same way'], ['s', 'Leave a loose loop of cable at the shoulder', 'The arm needs it to rise 90°.'] ] },
+  { id: 'armlid', clip: 'armlid', en: 'Arm lids', th: 'ฝาแขน', t: [
+    ['a', 'Press the left lid on along its edge until it clicks', 'Its inner rib locks the finger tray.'], ['b', 'Press the right lid on'], ['c', 'Put a finger in each arm and check that it slides in easily'] ],
+    tip: 'To open a lid again, use a fingernail in the scoop at the shoulder.' },
+]],
+['Switch it on', 'เปิดใช้งาน', [
+  { id: 'raise', clip: 'raise', en: 'Power test with the back open', th: 'ทดสอบก่อนปิดฝาหลัง', warn: 'Keep hands away from the arms. Unplug the 6 V supply at once if a servo buzzes loudly, gets hot or pushes against something.', t: [
+    ['a', 'Check every wire once more, then plug in the boards and the 6 V supply'], ['b', 'Open the website on the tablet and press start', 'It waits until both sensor boards are online.'], ['c', 'Check that both arms rise to 90°'], ['d', 'Check that no cable is pulled tight and nothing rubs'], ['e', 'Check that each finger sensor lights up'] ],
+    tip: 'The website does not lower the arms after a test. To bring them down, keep your hands clear and restart the servo board: they drop back to rest quickly.' },
+  { id: 'cover', clip: 'cover', en: 'Back cover', th: 'ปิดฝาหลัง', t: [ ['a', 'Tuck all wires inside, away from the servos'], ['b', 'Hook the bottom edge in, then push the top until it clicks'] ] },
+  { id: 'use', clip: 'use', en: 'First full test', th: 'ทดสอบใช้งานจริง', t: [
+    ['a', 'Tap the screen and press เริ่มการทำงาน'], ['b', 'Put both index fingers into the arms when they have risen'], ['c', 'Stay still for 30 seconds', 'Both sides should show a heart rate.'], ['d', 'Take your fingers out and read the result'], ['e', 'Check that the robot stood steady the whole time'] ] },
+]],
+];
+const $ = id => document.getElementById(id), steps = PHASES.flatMap(p => p[2]), ids = steps.flatMap(s => s.t.map(t => s.id + '.' + t[0]));
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let n = 0;
+$('list').innerHTML = PHASES.map(([en, th, ss]) => `<section><div class="phase"><div class="pad"><div class="in"><h2>${en}</h2><span>${th}</span></div></div></div><div class="pad"><div class="in">${ss.map(s => { n++; const side = [s.clip && `<video muted loop playsinline preload="none" ${calm ? 'controls' : ''} poster="clips/${s.clip}.jpg" src="clips/${s.clip}.mp4" aria-label="Clip: ${s.en}"></video>`, s.warn && `<p class="warn">${s.warn}</p>`, s.table && `<table>${s.table.map((r, i) => `<tr>${r.map(c => i ? `<td>${c}</td>` : `<th scope="col">${c}</th>`).join('')}</tr>`).join('')}</table>`, s.tip && `<p class="tip">${s.tip}</p>`].filter(Boolean).join('');
+  return `<article class="step ${s.clip || s.table ? '' : 'plain'}" id="s-${s.id}"><header><span class="num">${n}</span><div><h3>${s.en}</h3><small>${s.th}</small></div><button class="fold" type="button" aria-expanded="true">Hide</button></header>${side ? `<div class="side">${side}</div>` : ''}<ul>${s.t.map(([k, b, m]) => `<li><label><input type="checkbox" id="${s.id}.${k}"><span><b>${b}</b>${m ? `<small>${m}</small>` : ''}</span></label></li>`).join('')}</ul></article>`; }).join('')}</div></div></section>`).join('');
+
+// ---------- saved ticks: { id: { v: ticked, t: when } }; the newest change wins on every device ----------
+const KEY = 'vascguard-build-v1';
+let state = {}, doc = null, ready = false, busy = false, dirty = false, local = true, touched = false;
+const isOn = id => !!state[id]?.v;
+const merge = from => { let ours = false; for (const id of new Set([...Object.keys(from || {}), ...Object.keys(state)])) { const a = state[id], b = from?.[id]; if (b && typeof b.t === 'number' && (!a || b.t > a.t)) state[id] = { v: !!b.v, t: b.t }; else if (a && (!b || a.t > b.t)) ours = true; } return ours; };
+try { merge(JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { local = false; }
+const status = s => { if ($('save').textContent !== s) $('save').textContent = s; };
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); local = true; } catch { local = false; } };
+const localOnly = () => status(local ? 'Saved in this browser' : 'Cannot save here: ticks are lost when you close');
+async function push() {
+  if (!doc || !ready) { dirty = true; return; }
+  if (busy) { dirty = true; return; }
+  busy = true; let tries = 0;
+  do {
+    dirty = false; status('Saving');
+    try { await doc.set({ items: JSON.parse(JSON.stringify(state)) }); tries = 0; }
+    catch (e) { if (e?.code === 'unavailable' && tries++ < 4) { dirty = true; status('Not saved yet, trying again'); await new Promise(r => setTimeout(r, 1500 * tries + Math.random() * 800)); } else { busy = false; doc = null; localOnly(); return; } }
+  } while (dirty);
+  busy = false; status('Saved');
+}
+function change(list, v) { const t = Date.now(); for (const id of list) state[id] = { v: typeof v === 'function' ? v(id) : v, t: Math.max(t, (state[id]?.t || 0) + 1) }; touched = true; keep(); draw(); if (doc) push(); else { dirty = true; if (!connecting) localOnly(); } }
+let connecting = !!window.claude?.use;
+async function connect() {
+  if (!connecting) return localOnly();
+  const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]), uid = db && user ? await user.id() : null;
+  if (!uid) { connecting = false; return localOnly(); }
+  doc = db.doc('data/users/' + uid + '/build');
+  const slow = setTimeout(() => status('Not saved yet, still connecting'), 10000);
+  doc.onSnapshot(snap => {
+    const ours = merge(snap.exists ? snap.data().items : {}); keep(); draw();
+    if (snap.metadata.fromCache) return;
+    clearTimeout(slow); connecting = false;
+    if (!ready) { ready = true; if (!touched) fold(); if (ours || dirty) push(); else status('Saved'); }
+  }, () => { clearTimeout(slow); connecting = false; doc = null; localOnly(); });
+}
+
+// ---------- view ----------
+const full = s => s.t.every(t => isOn(s.id + '.' + t[0]));
+function shut(el, yes) { el.classList.toggle('shut', yes); const b = el.querySelector('.fold'); b.textContent = yes ? 'Show' : 'Hide'; b.setAttribute('aria-expanded', !yes); b.setAttribute('aria-label', (yes ? 'Show ' : 'Hide ') + el.querySelector('h3').textContent); }
+const fold = () => steps.forEach(s => shut($('s-' + s.id), full(s)));
+let heroClip = '';
+function draw() {
+  let d = 0;
+  for (const id of ids) { const b = $(id), on = isOn(id); d += on; if (b.checked !== on) b.checked = on; b.closest('li').classList.toggle('on', on); }
+  steps.forEach((s, i) => { const f = full(s), el = $('s-' + s.id); el.classList.toggle('done', f); el.querySelector('.num').textContent = f ? '✓' : i + 1; });
+  const cur = steps.find(s => !full(s)), pc = Math.round(d / ids.length * 100);
+  $('count').textContent = `${d} of ${ids.length} done`; $('fill').style.width = pc + '%'; $('track').setAttribute('aria-valuenow', pc);
+  $('next').textContent = !cur ? 'All done. Your robot is built!' : d ? `Continue: ${cur.en}` : 'Start building';
+  const c = cur?.clip || 'use'; if (c !== heroClip) { heroClip = c; const v = $('heroV'); v.poster = `clips/${c}.jpg`; v.src = `clips/${c}.mp4`; if (!calm) v.play().catch(() => {}); }
+}
+$('list').addEventListener('change', e => { if (e.target.type === 'checkbox') change([e.target.id], e.target.checked); });
+$('list').addEventListener('click', e => { const b = e.target.closest('.fold'); if (b) { const a = b.closest('.step'); shut(a, !a.classList.contains('shut')); } });
+$('next').onclick = () => { const s = steps.find(s => !full(s)) || steps[steps.length - 1], el = $('s-' + s.id); shut(el, false); el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); (el.querySelector('input:not(:checked)') || el.querySelector('input')).focus({ preventScroll: true }); };
+let undo = null, timer = 0;
+$('reset').onclick = () => { const was = ids.filter(isOn); if (!was.length) return; change(was, false); fold(); undo = was; $('toast').firstElementChild.textContent = `Cleared ${was.length} ${was.length === 1 ? 'tick' : 'ticks'}`; $('toast').hidden = false; clearTimeout(timer); timer = setTimeout(() => { $('toast').hidden = true; }, 12000); };
+$('toast').lastElementChild.onclick = () => { if (undo) change(undo, true); undo = null; $('toast').hidden = true; };
+const seen = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting: on }) => { if (calm) return; if (on) v.play().catch(() => {}); else v.pause(); }), { rootMargin: '120px' });
+document.querySelectorAll('video').forEach(v => seen.observe(v));
+draw(); fold(); connect().catch(() => { connecting = false; doc = null; localOnly(); });
+}
+</script>
+</body>
+</html>
