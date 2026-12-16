@@ -11,3 +11,7 @@ Open `index.html` in a browser to use it. There is nothing to install or build.
 Ticks are saved in the browser you use. They do not follow you to another device or browser.
 
 When you change the wording of a line, keep its short id (such as `'a'`), or its saved tick is lost.
+
+## Updating the site
+
+Every push to `main` updates https://vascbuild.vercel.app automatically.
